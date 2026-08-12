@@ -1,0 +1,596 @@
+/* ==========================================
+   SMAS IMTEK - Mobile-First CSS Stylesheet
+   Theme: Modern Glassmorphism & Soft Gradients
+   Colors: Sky Blue, Deep Navy, & Pure White
+   ========================================== */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* --- CSS Variables / Design Tokens --- */
+:root {
+    /* Color Palette */
+    --sky-blue: #38bdf8;
+    --sky-blue-light: #bae6fd;
+    --sky-blue-glow: rgba(56, 189, 248, 0.35);
+    --deep-blue: #1e3a8a;
+    --dark-navy: #0f172a;
+    --slate-gray: #475569;
+    --light-bg: #f0f9ff;
+    --pure-white: #ffffff;
+    
+    /* Glassmorphism Styles */
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --glass-card-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
+    --glass-blur: blur(14px);
+    
+    /* Transitions & Borders */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Base Reset & Setup --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--dark-navy);
+    background-color: var(--light-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* --- Ambient Background Orbs & Gradient --- */
+.bg-gradient-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(165deg, #e0f2fe 0%, #bae6fd 40%, #7dd3fc 75%, #38bdf8 100%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+    pointer-events: none;
+    animation: floatOrb 8s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, #38bdf8 0%, rgba(56, 189, 248, 0) 70%);
+    top: -50px;
+    right: -50px;
+}
+
+.orb-2 {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #1e3a8a 0%, rgba(30, 58, 138, 0) 70%);
+    bottom: 10%;
+    left: -80px;
+    animation-delay: -4s;
+}
+
+@keyframes floatOrb {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* --- Navigation Bar (Mobile First) --- */
+.glass-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    padding: 12px 20px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--deep-blue), var(--sky-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hamburger Menu Button */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+}
+
+.menu-toggle span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--deep-blue);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* Nav Links Drawer (Mobile Dropdown) */
+.nav-links {
+    position: fixed;
+    top: 63px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-150%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-links.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-navy);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--deep-blue);
+}
+
+/* --- Main Layout & Glass Cards --- */
+.main-container {
+    padding: 20px 16px 40px 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.glass-card {
+    background: var(--glass-card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--glass-shadow);
+    scroll-margin-top: 80px; /* Offset for sticky nav anchor links */
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--dark-navy);
+    margin-bottom: 18px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sky-blue), var(--deep-blue));
+    border-radius: 2px;
+    margin-top: 6px;
+}
+
+.desc {
+    font-size: 0.95rem;
+    color: var(--slate-gray);
+    line-height: 1.65;
+}
+
+/* --- Media Box / Photo Container --- */
+.glass-media {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.glass-media img {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.glass-media .caption {
+    display: block;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--slate-gray);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border-top: 1px solid rgba(0,0,0,0.03);
+}
+
+/* --- 1. Section: Home / Profile Utama --- */
+.profile-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.school-heading {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--dark-navy) 0%, var(--deep-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.school-subheading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sky-blue);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --- 2 & 3. Section: Fasilitas & Ekskul --- */
+.facility-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed rgba(15, 23, 42, 0.1);
+}
+
+.facility-grid:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.facility-text h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 6px;
+}
+
+/* --- 4. Section: Profile & Sejarah --- */
+.profile-history-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* --- 5. Section: Statistik --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Column layout on Mobile */
+    gap: 14px;
+}
+
+.glass-stat {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(224, 242, 254, 0.7));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.08);
+}
+
+.stat-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+.stat-number {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--deep-blue);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--slate-gray);
+    margin-top: 4px;
+}
+
+/* --- 6. Section: BKK --- */
+.bkk-banner-grid {
+    margin-bottom: 16px;
+}
+
+.bkk-desc {
+    margin-bottom: 20px;
+}
+
+.partner-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 14px;
+}
+
+.partner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.partner-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--glass-border);
+    padding: 14px;
+    border-radius: var(--radius-md);
+}
+
+.partner-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.partner-info h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark-navy);
+}
+
+.partner-info p {
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+/* --- 7. Section: Alamat --- */
+.address-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+}
+
+.glass-btn-inline {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--deep-blue), #2563eb);
+    color: var(--pure-white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.25);
+    transition: var(--transition);
+}
+
+.glass-btn-inline:active {
+    transform: scale(0.98);
+}
+
+/* --- 8. Section: Contact Us --- */
+.contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-label-text {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--slate-gray);
+}
+
+.contact-pill-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.btn-whatsapp {
+    background-color: #25d366;
+    color: var(--pure-white);
+}
+
+.btn-email {
+    background: white;
+    border: 1px solid var(--glass-border);
+}
+
+.google-gradient-text {
+    background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc05, #34a853);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.btn-instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: var(--pure-white);
+}
+
+.contact-pill-btn:active {
+    transform: scale(0.98);
+}
+
+/* --- Footer --- */
+.glass-footer {
+    text-align: center;
+    padding: 24px 20px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--slate-gray);
+}
+
+/* ==========================================
+   DESKTOP & TABLET RESPONSIVE OVERRIDES
+   ========================================== */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none; /* Hide hamburger menu on tablet/desktop */
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+        flex-direction: row;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .main-container {
+        padding: 40px 24px;
+    }
+
+    .glass-card {
+        padding: 36px 40px;
+        margin-bottom: 32px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .facility-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .profile-history-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .address-layout {
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+    .contact-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .contact-pill-btn {
+        width: auto;
+        min-width: 200px;
+    }
+}
